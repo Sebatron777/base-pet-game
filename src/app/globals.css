@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
+@theme {
+  --color-base-blue: #0052FF;
+  --color-base-dark: #003ECC;
+  --color-base-light: #3375FF;
+  --color-base-pink: #FF0080;
+  --color-base-bg: #E6EFFF;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #E6EFFF;
+  --foreground: #001A4D;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Neomorphism utilities */
+@layer utilities {
+  .neo-box {
+    background: #E6EFFF;
+    border-radius: 20px;
+    box-shadow: 8px 8px 16px #C4D7F2, -8px -8px 16px #ffffff;
+  }
+  
+  .neo-box-inset {
+    background: #E6EFFF;
+    border-radius: 20px;
+    box-shadow: inset 8px 8px 16px #C4D7F2, inset -8px -8px 16px #ffffff;
+  }
+
+  .neo-btn {
+    background: #E6EFFF;
+    border-radius: 12px;
+    box-shadow: 5px 5px 10px #C4D7F2, -5px -5px 10px #ffffff;
+    transition: all 0.2s ease;
+  }
+  
+  .neo-btn:active {
+    box-shadow: inset 5px 5px 10px #C4D7F2, inset -5px -5px 10px #ffffff;
+  }
+
+  .neo-btn-primary {
+    background: #0052FF;
+    color: white;
+    border-radius: 12px;
+    box-shadow: 5px 5px 10px #C4D7F2, -5px -5px 10px #ffffff;
+    transition: all 0.2s ease;
+  }
+  
+  .neo-btn-primary:active {
+    box-shadow: inset 3px 3px 6px #003ECC, inset -3px -3px 6px #3375FF;
+  }
+
+  .text-shadow-pink {
+    text-shadow: 0 0 10px rgba(255, 0, 128, 0.6);
+  }
 }
